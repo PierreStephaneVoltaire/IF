@@ -119,17 +119,24 @@ async def deliver_completed(job):
     await get_execution_service().request("POST", f"/turns/{job.job_id}/delivered", params={"owner": job.owner})
 
 
+async def drain_discord_outboxes_once():
+    from channels.outbound_queue import schedule_drain
+    from storage.factory import get_webhook_store
+    try:
+        for record in await asyncio.to_thread(get_webhook_store().list_active):
+            if record.platform == "discord":
+                schedule_drain(str(record.get_config()["channel_id"]))
+    except Exception:
+        logger.exception("Startup outbox recovery failed")
+
+
 async def recover_deliveries():
+    await drain_discord_outboxes_once()
     while True:
         try:
             for job in await get_execution_service().list(undelivered=True):
                 if job.status in TERMINAL:
                     await deliver_completed(job)
-            from channels.outbound_queue import schedule_drain
-            from storage.factory import get_webhook_store
-            for record in await asyncio.to_thread(get_webhook_store().list_active):
-                if record.platform == "discord":
-                    schedule_drain(str(record.get_config()["channel_id"]))
         except asyncio.CancelledError:
             raise
         except Exception:

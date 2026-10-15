@@ -52,3 +52,54 @@ def test_outbox_conflicts_are_not_acknowledged_as_duplicate_delivery(monkeypatch
             store._put_outbound_message_sync(message)
     response["CancellationReasons"] = [{"Code": "None"}, {"Code": "ConditionalCheckFailed"}]
     assert store._put_outbound_message_sync(message) is False
+
+
+def test_drain_of_empty_outbox_takes_no_lock(monkeypatch):
+    from channels import outbound_queue
+
+    calls = []
+
+    class Store:
+        async def query_outbox(self, channel_id, limit=10):
+            calls.append(("query", channel_id))
+            return []
+
+        async def acquire_outbound_lock(self, *args):
+            calls.append(("acquire",))
+            return True
+
+        async def release_outbound_lock(self, *args):
+            calls.append(("release",))
+            return True
+
+    monkeypatch.setattr(outbound_queue, "get_execution_store", lambda: Store())
+    asyncio.run(outbound_queue._drain_channel("123"))
+    assert calls == [("query", "123")]
+
+
+def test_delivery_reconciliation_sweeps_outboxes_only_at_startup(monkeypatch):
+    from channels import channel_coordinator
+
+    sweeps = []
+    ticks = []
+
+    async def sweep():
+        sweeps.append(1)
+
+    class Service:
+        async def list(self, undelivered):
+            ticks.append(1)
+            if len(ticks) == 3:
+                raise asyncio.CancelledError
+            return []
+
+    async def no_sleep(_seconds):
+        return None
+
+    monkeypatch.setattr(channel_coordinator, "drain_discord_outboxes_once", sweep)
+    monkeypatch.setattr(channel_coordinator, "get_execution_service", lambda: Service())
+    monkeypatch.setattr(channel_coordinator.asyncio, "sleep", no_sleep)
+    with pytest.raises(asyncio.CancelledError):
+        asyncio.run(channel_coordinator.recover_deliveries())
+    assert sweeps == [1]
+    assert len(ticks) == 3

@@ -37,6 +37,8 @@ async def _drain_channel(channel_id: str) -> None:
 
 async def _drain_channel_inner(channel_id: str) -> None:
     store = get_execution_store()
+    if not await store.query_outbox(channel_id, limit=1):
+        return
     owner = get_instance_identity()
     expires_at = (
         datetime.now(timezone.utc) + timedelta(seconds=OUTBOUND_LOCK_DURATION_SECONDS)

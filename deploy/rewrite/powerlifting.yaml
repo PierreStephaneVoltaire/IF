@@ -66,6 +66,71 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
+  name: pl-export
+  namespace: if-portals
+spec:
+  selector:
+    app: pl-export
+  ports:
+  - port: 8000
+    targetPort: 8000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pl-export
+  namespace: if-portals
+spec:
+  replicas: 1
+  selector:
+    matchLabels: &id001
+      app: pl-export
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      containers:
+      - name: export
+        image: if-powerlifting-services:rewrite
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: PL_DOMAIN
+          value: export
+        - name: IF_API_URL
+          value: http://if-agent-api:8000
+        - name: AWS_SHARED_CREDENTIALS_FILE
+          value: /secrets/aws/credentials
+        - name: AWS_CONFIG_FILE
+          value: /secrets/aws/config
+        envFrom:
+        - secretRef:
+            name: powerlifting-app-secrets
+        ports:
+        - containerPort: 8000
+        resources:
+          requests:
+            cpu: 50m
+            memory: 128Mi
+          limits:
+            cpu: '1'
+            memory: 512Mi
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 3
+        volumeMounts:
+        - name: aws
+          mountPath: /secrets/aws
+          readOnly: true
+      volumes:
+      - name: aws
+        secret:
+          secretName: pl-aws-credentials
+---
+apiVersion: v1
+kind: Service
+metadata:
   name: pl-sessions
   namespace: if-portals
 spec:
