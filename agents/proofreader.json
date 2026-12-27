@@ -1,21 +1,4 @@
 {
-  "agencyConfig": {
-    "executionTarget": "device",
-    "heterogeneousProvider": {
-      "command": "codex",
-      "effort": "medium",
-      "model": "gpt-6-luna",
-      "type": "codex"
-    },
-    "subagent": {
-      "chatConfig": {
-        "preserveThinking": true,
-        "reasoningEffort": "medium"
-      },
-      "model": "gpt-6-luna",
-      "provider": "chatgpt"
-    }
-  },
   "chatConfig": {
     "enableAgentMode": true,
     "enableCompressHistory": true,
@@ -36,8 +19,6 @@
     }
   },
   "description": "Proofreading and editorial specialist that polishes drafts into crisp, natural human-like prose",
-  "model": "gpt-6-luna",
-  "name": null,
   "params": {
     "frequency_penalty": 0,
     "presence_penalty": 0,
@@ -62,9 +43,46 @@
       "mode": "auto"
     }
   ],
-  "provider": "codex",
-  "systemRoleFile": "prompts/proofreader-codex.md",
+  "role": "proofreader",
+  "systemRoleFile": "prompts/proofreader.md",
   "tags": [],
-  "title": "proofreader-codex",
+  "variants": {
+    "agy": {
+      "agencyConfig": {
+        "executionTarget": "device",
+        "heterogeneousProvider": {
+          "command": "agy",
+          "effort": "medium",
+          "model": "gemini-helium",
+          "type": "antigravity"
+        }
+      },
+      "model": "deepseek-flash",
+      "provider": "antigravity",
+      "title": "proofreader-agy"
+    },
+    "codex": {
+      "agencyConfig": {
+        "executionTarget": "device",
+        "heterogeneousProvider": {
+          "command": "codex",
+          "effort": "medium",
+          "model": "gpt-6-luna",
+          "type": "codex"
+        },
+        "subagent": {
+          "chatConfig": {
+            "preserveThinking": true,
+            "reasoningEffort": "medium"
+          },
+          "model": "gpt-6-luna",
+          "provider": "chatgpt"
+        }
+      },
+      "model": "gpt-6-luna",
+      "provider": "codex",
+      "title": "proofreader-codex"
+    }
+  },
   "visibility": "public"
 }

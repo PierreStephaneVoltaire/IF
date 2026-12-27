@@ -1,13 +1,4 @@
 {
-  "agencyConfig": {
-    "executionTarget": "device",
-    "heterogeneousProvider": {
-      "command": "agy",
-      "effort": "medium",
-      "model": "gemini-4-neon",
-      "type": "antigravity"
-    }
-  },
   "chatConfig": {
     "enableAgentMode": true,
     "enableCompressHistory": true,
@@ -28,8 +19,6 @@
     }
   },
   "description": "Write agent that refactors a diff for reuse, simplification, efficiency, and altitude.",
-  "model": "deepseek-flash",
-  "name": null,
   "params": {
     "frequency_penalty": 0,
     "presence_penalty": 0,
@@ -54,9 +43,46 @@
       "mode": "auto"
     }
   ],
-  "provider": "antigravity",
-  "systemRoleFile": "prompts/simplify-agy.md",
+  "role": "simplify",
+  "systemRoleFile": "prompts/simplify.md",
   "tags": [],
-  "title": "simplify-agy",
+  "variants": {
+    "agy": {
+      "agencyConfig": {
+        "executionTarget": "device",
+        "heterogeneousProvider": {
+          "command": "agy",
+          "effort": "medium",
+          "model": "gemini-4-neon",
+          "type": "antigravity"
+        }
+      },
+      "model": "deepseek-flash",
+      "provider": "antigravity",
+      "title": "simplify-agy"
+    },
+    "codex": {
+      "agencyConfig": {
+        "executionTarget": "device",
+        "heterogeneousProvider": {
+          "command": "codex",
+          "effort": "medium",
+          "model": "gpt-6.2-sol",
+          "type": "codex"
+        },
+        "subagent": {
+          "chatConfig": {
+            "preserveThinking": true,
+            "reasoningEffort": "high"
+          },
+          "model": "gpt-6-luna",
+          "provider": "chatgpt"
+        }
+      },
+      "model": "gpt-6.2-sol",
+      "provider": "codex",
+      "title": "simplify-codex"
+    }
+  },
   "visibility": "public"
 }

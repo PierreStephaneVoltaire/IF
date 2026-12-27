@@ -1,21 +1,4 @@
 {
-  "agencyConfig": {
-    "executionTarget": "device",
-    "heterogeneousProvider": {
-      "command": "codex",
-      "effort": "medium",
-      "model": "gpt-6-luna",
-      "type": "codex"
-    },
-    "subagent": {
-      "chatConfig": {
-        "preserveThinking": true,
-        "reasoningEffort": "medium"
-      },
-      "model": "gpt-6-luna",
-      "provider": "chatgpt"
-    }
-  },
   "chatConfig": {
     "enableAgentMode": true,
     "enableCompressHistory": true,
@@ -36,8 +19,6 @@
     }
   },
   "description": "Competition powerlifting coach and domain specialist for programming, meet-prep, biomechanics, and NoLift product clarity",
-  "model": "gpt-6-luna",
-  "name": null,
   "params": {
     "frequency_penalty": 0,
     "presence_penalty": 0,
@@ -62,9 +43,46 @@
       "mode": "auto"
     }
   ],
-  "provider": "codex",
-  "systemRoleFile": "prompts/powerlifting-coach-codex.md",
+  "role": "powerlifting-coach",
+  "systemRoleFile": "prompts/powerlifting-coach.md",
   "tags": [],
-  "title": "powerlifting-coach-codex",
+  "variants": {
+    "agy": {
+      "agencyConfig": {
+        "executionTarget": "device",
+        "heterogeneousProvider": {
+          "command": "agy",
+          "effort": "medium",
+          "model": "gemini-helium",
+          "type": "antigravity"
+        }
+      },
+      "model": "deepseek-flash",
+      "provider": "antigravity",
+      "title": "powerlifting-coach-agy"
+    },
+    "codex": {
+      "agencyConfig": {
+        "executionTarget": "device",
+        "heterogeneousProvider": {
+          "command": "codex",
+          "effort": "medium",
+          "model": "gpt-6-luna",
+          "type": "codex"
+        },
+        "subagent": {
+          "chatConfig": {
+            "preserveThinking": true,
+            "reasoningEffort": "medium"
+          },
+          "model": "gpt-6-luna",
+          "provider": "chatgpt"
+        }
+      },
+      "model": "gpt-6-luna",
+      "provider": "codex",
+      "title": "powerlifting-coach-codex"
+    }
+  },
   "visibility": "public"
 }

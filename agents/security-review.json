@@ -1,13 +1,4 @@
 {
-  "agencyConfig": {
-    "executionTarget": "device",
-    "heterogeneousProvider": {
-      "command": "agy",
-      "effort": "medium",
-      "model": "gemini-4-neon",
-      "type": "antigravity"
-    }
-  },
   "chatConfig": {
     "enableAgentMode": true,
     "enableCompressHistory": true,
@@ -28,8 +19,6 @@
     }
   },
   "description": "Read-only security reviewer focused on high-confidence, exploitable diff vulnerabilities.",
-  "model": "deepseek-flash",
-  "name": null,
   "params": {
     "frequency_penalty": 0,
     "presence_penalty": 0,
@@ -54,9 +43,46 @@
       "mode": "auto"
     }
   ],
-  "provider": "antigravity",
-  "systemRoleFile": "prompts/security-review-agy.md",
+  "role": "security-review",
+  "systemRoleFile": "prompts/security-review.md",
   "tags": [],
-  "title": "security-review-agy",
+  "variants": {
+    "agy": {
+      "agencyConfig": {
+        "executionTarget": "device",
+        "heterogeneousProvider": {
+          "command": "agy",
+          "effort": "medium",
+          "model": "gemini-4-neon",
+          "type": "antigravity"
+        }
+      },
+      "model": "deepseek-flash",
+      "provider": "antigravity",
+      "title": "security-review-agy"
+    },
+    "codex": {
+      "agencyConfig": {
+        "executionTarget": "device",
+        "heterogeneousProvider": {
+          "command": "codex",
+          "effort": "medium",
+          "model": "gpt-6.2-sol",
+          "type": "codex"
+        },
+        "subagent": {
+          "chatConfig": {
+            "preserveThinking": true,
+            "reasoningEffort": "high"
+          },
+          "model": "gpt-6-luna",
+          "provider": "chatgpt"
+        }
+      },
+      "model": "gpt-6.2-sol",
+      "provider": "codex",
+      "title": "security-review-codex"
+    }
+  },
   "visibility": "public"
 }

@@ -1,13 +1,4 @@
 {
-  "agencyConfig": {
-    "executionTarget": "device",
-    "heterogeneousProvider": {
-      "command": "agy",
-      "effort": "low",
-      "model": "gemini-helium",
-      "type": "antigravity"
-    }
-  },
   "chatConfig": {
     "enableAgentMode": true,
     "enableCompressHistory": true,
@@ -28,8 +19,6 @@
     }
   },
   "description": "Fast read-only codebase search agent for finding files, symbols, and references.",
-  "model": "deepseek-flash",
-  "name": null,
   "params": {
     "frequency_penalty": 0,
     "presence_penalty": 0,
@@ -54,9 +43,46 @@
       "mode": "auto"
     }
   ],
-  "provider": "antigravity",
-  "systemRoleFile": "prompts/explore-agy.md",
+  "role": "explore",
+  "systemRoleFile": "prompts/explore.md",
   "tags": [],
-  "title": "explore-agy",
+  "variants": {
+    "agy": {
+      "agencyConfig": {
+        "executionTarget": "device",
+        "heterogeneousProvider": {
+          "command": "agy",
+          "effort": "low",
+          "model": "gemini-helium",
+          "type": "antigravity"
+        }
+      },
+      "model": "deepseek-flash",
+      "provider": "antigravity",
+      "title": "explore-agy"
+    },
+    "codex": {
+      "agencyConfig": {
+        "executionTarget": "device",
+        "heterogeneousProvider": {
+          "command": "codex",
+          "effort": "low",
+          "model": "gpt-6-luna",
+          "type": "codex"
+        },
+        "subagent": {
+          "chatConfig": {
+            "preserveThinking": true,
+            "reasoningEffort": "high"
+          },
+          "model": "gpt-6-luna",
+          "provider": "chatgpt"
+        }
+      },
+      "model": "gpt-6-luna",
+      "provider": "codex",
+      "title": "explore-codex"
+    }
+  },
   "visibility": "public"
 }
