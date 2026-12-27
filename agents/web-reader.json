@@ -1,0 +1,88 @@
+{
+  "chatConfig": {
+    "enableAgentMode": true,
+    "enableCompressHistory": true,
+    "enableContextCompression": true,
+    "enableFollowUpChips": false,
+    "enableHistoryCount": false,
+    "enableStaleToolResultTrim": true,
+    "enableStreaming": true,
+    "historyCount": 20,
+    "reasoningBudgetToken": 1024,
+    "searchFCModel": {
+      "model": "deepseek-flash",
+      "provider": "lobebase"
+    },
+    "searchMode": "auto",
+    "selfIteration": {
+      "enabled": false
+    }
+  },
+  "description": "Read-only web-fetching specialist that reads URLs, handles untrusted content, and cites inline.",
+  "params": {
+    "frequency_penalty": 0,
+    "presence_penalty": 0,
+    "temperature": 1,
+    "top_p": 1
+  },
+  "plugins": [
+    {
+      "identifier": "lobe-image-generation",
+      "mode": "auto"
+    },
+    {
+      "identifier": "lobe-video-generation",
+      "mode": "auto"
+    },
+    {
+      "identifier": "lobe-agent-documents",
+      "mode": "auto"
+    },
+    {
+      "identifier": "lobe-agent",
+      "mode": "auto"
+    }
+  ],
+  "role": "web-reader",
+  "systemRoleFile": "prompts/web-reader.md",
+  "tags": [],
+  "variants": {
+    "agy": {
+      "agencyConfig": {
+        "executionTarget": "device",
+        "heterogeneousProvider": {
+          "command": "agy",
+          "effort": "low",
+          "model": "gemini-helium",
+          "type": "antigravity"
+        }
+      },
+      "model": "deepseek-flash",
+      "provider": "antigravity",
+      "title": "web-reader-agy"
+    },
+    "codex": {
+      "agencyConfig": {
+        "executionTarget": "device",
+        "heterogeneousProvider": {
+          "command": "codex",
+          "effort": "low",
+          "model": "gpt-6-luna",
+          "type": "codex"
+        },
+        "subagent": {
+          "chatConfig": {
+            "preserveThinking": true,
+            "reasoningEffort": "high"
+          },
+          "model": "gpt-6-luna",
+          "provider": "chatgpt"
+        }
+      },
+      "model": "gpt-6-luna",
+      "provider": "codex",
+      "title": "web-reader-codex"
+    }
+  },
+  "visibility": "public"
+}

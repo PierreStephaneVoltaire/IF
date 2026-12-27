@@ -1,0 +1,65 @@
+{
+  "agencyConfig": {
+    "executionTarget": "device",
+    "subagent": {
+      "chatConfig": {
+        "preserveThinking": true,
+        "reasoningEffort": "high",
+        "textVerbosity": "high"
+      },
+      "model": "gpt-6-luna",
+      "provider": "chatgpt"
+    }
+  },
+  "chatConfig": {
+    "autoCreateTopicThreshold": 2,
+    "displayMode": "chat",
+    "enableAgentMode": true,
+    "enableAutoCreateTopic": true,
+    "enableAutoScrollOnStreaming": true,
+    "enableCompressHistory": true,
+    "enableContextCompression": true,
+    "enableFollowUpChips": false,
+    "enableHistoryCount": true,
+    "enableReasoning": true,
+    "enableStaleToolResultTrim": true,
+    "enableStreaming": true,
+    "historyCount": 300,
+    "preserveThinking": true,
+    "reasoningBudgetToken": 40000,
+    "reasoningEffort": "medium",
+    "searchFCModel": {
+      "model": "gpt-5-mini",
+      "provider": "openai"
+    },
+    "searchMode": "off",
+    "selfIteration": {
+      "enabled": false
+    },
+    "textVerbosity": "high"
+  },
+  "description": null,
+  "model": "gemini-4-hydrogen",
+  "name": "inbox",
+  "params": {
+    "frequency_penalty": 0,
+    "presence_penalty": 0,
+    "temperature": 1,
+    "top_p": 1
+  },
+  "plugins": [
+    {
+      "identifier": "anthropics-skills-docx-8b46dc406502e8ee4f48",
+      "mode": "auto"
+    },
+    {
+      "identifier": "anthropics-skills-pptx-23a968dec324630069ec",
+      "mode": "auto"
+    }
+  ],
+  "provider": "antigravity",
+  "systemRoleFile": "prompts/lobe-ai.md",
+  "tags": [],
+  "title": "Lobe AI",
+  "visibility": "public"
+}

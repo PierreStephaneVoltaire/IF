@@ -1,0 +1,88 @@
+{
+  "chatConfig": {
+    "enableAgentMode": true,
+    "enableCompressHistory": true,
+    "enableContextCompression": true,
+    "enableFollowUpChips": false,
+    "enableHistoryCount": false,
+    "enableStaleToolResultTrim": true,
+    "enableStreaming": true,
+    "historyCount": 20,
+    "reasoningBudgetToken": 1024,
+    "searchFCModel": {
+      "model": "deepseek-flash",
+      "provider": "lobebase"
+    },
+    "searchMode": "auto",
+    "selfIteration": {
+      "enabled": false
+    }
+  },
+  "description": "Proofreading and editorial specialist that polishes drafts into crisp, natural human-like prose",
+  "params": {
+    "frequency_penalty": 0,
+    "presence_penalty": 0,
+    "temperature": 1,
+    "top_p": 1
+  },
+  "plugins": [
+    {
+      "identifier": "lobe-image-generation",
+      "mode": "auto"
+    },
+    {
+      "identifier": "lobe-video-generation",
+      "mode": "auto"
+    },
+    {
+      "identifier": "lobe-agent-documents",
+      "mode": "auto"
+    },
+    {
+      "identifier": "lobe-agent",
+      "mode": "auto"
+    }
+  ],
+  "role": "proofreader",
+  "systemRoleFile": "prompts/proofreader.md",
+  "tags": [],
+  "variants": {
+    "agy": {
+      "agencyConfig": {
+        "executionTarget": "device",
+        "heterogeneousProvider": {
+          "command": "agy",
+          "effort": "medium",
+          "model": "gemini-helium",
+          "type": "antigravity"
+        }
+      },
+      "model": "deepseek-flash",
+      "provider": "antigravity",
+      "title": "proofreader-agy"
+    },
+    "codex": {
+      "agencyConfig": {
+        "executionTarget": "device",
+        "heterogeneousProvider": {
+          "command": "codex",
+          "effort": "medium",
+          "model": "gpt-6-luna",
+          "type": "codex"
+        },
+        "subagent": {
+          "chatConfig": {
+            "preserveThinking": true,
+            "reasoningEffort": "medium"
+          },
+          "model": "gpt-6-luna",
+          "provider": "chatgpt"
+        }
+      },
+      "model": "gpt-6-luna",
+      "provider": "codex",
+      "title": "proofreader-codex"
+    }
+  },
+  "visibility": "public"
+}

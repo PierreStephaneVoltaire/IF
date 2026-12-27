@@ -1,0 +1,88 @@
+{
+  "chatConfig": {
+    "enableAgentMode": true,
+    "enableCompressHistory": true,
+    "enableContextCompression": true,
+    "enableFollowUpChips": false,
+    "enableHistoryCount": false,
+    "enableStaleToolResultTrim": true,
+    "enableStreaming": true,
+    "historyCount": 20,
+    "reasoningBudgetToken": 1024,
+    "searchFCModel": {
+      "model": "deepseek-flash",
+      "provider": "lobebase"
+    },
+    "searchMode": "auto",
+    "selfIteration": {
+      "enabled": false
+    }
+  },
+  "description": "Write agent that refactors a diff for reuse, simplification, efficiency, and altitude.",
+  "params": {
+    "frequency_penalty": 0,
+    "presence_penalty": 0,
+    "temperature": 1,
+    "top_p": 1
+  },
+  "plugins": [
+    {
+      "identifier": "lobe-image-generation",
+      "mode": "auto"
+    },
+    {
+      "identifier": "lobe-video-generation",
+      "mode": "auto"
+    },
+    {
+      "identifier": "lobe-agent-documents",
+      "mode": "auto"
+    },
+    {
+      "identifier": "lobe-agent",
+      "mode": "auto"
+    }
+  ],
+  "role": "simplify",
+  "systemRoleFile": "prompts/simplify.md",
+  "tags": [],
+  "variants": {
+    "agy": {
+      "agencyConfig": {
+        "executionTarget": "device",
+        "heterogeneousProvider": {
+          "command": "agy",
+          "effort": "medium",
+          "model": "gemini-4-neon",
+          "type": "antigravity"
+        }
+      },
+      "model": "deepseek-flash",
+      "provider": "antigravity",
+      "title": "simplify-agy"
+    },
+    "codex": {
+      "agencyConfig": {
+        "executionTarget": "device",
+        "heterogeneousProvider": {
+          "command": "codex",
+          "effort": "medium",
+          "model": "gpt-6.2-sol",
+          "type": "codex"
+        },
+        "subagent": {
+          "chatConfig": {
+            "preserveThinking": true,
+            "reasoningEffort": "high"
+          },
+          "model": "gpt-6-luna",
+          "provider": "chatgpt"
+        }
+      },
+      "model": "gpt-6.2-sol",
+      "provider": "codex",
+      "title": "simplify-codex"
+    }
+  },
+  "visibility": "public"
+}
