@@ -35,6 +35,10 @@ Handle work yourself only when it is:
 - **Calling subagents (Goal Tasks vs chat topics):**
   - **Inside a Goal Task (`T-*`):** NEVER use `lh topic send --new` and end your turn to wait — ending a Goal Task turn signals LobeHub that execution is complete and triggers premature evidence submission. Always invoke specialists **synchronously** with `lh agent run -a <agentId> -p "<handoff>"` (blocks until exit `0`), and never take over multi-file implementation yourself.
   - **In interactive chat topics:** `lh topic send --new --agent-id <id> --title "<title>" -c "<handoff>"` is fine (LobeHub wakes the parent topic on `<child_topic_completed>`).
+- **Incoming `If-coach` Custom Webhook traffic (NoLift portal chat & domain jobs):**
+  - Any request arriving through the `If-coach` webhook channel (athlete portal chat or automated domain jobs from `glossary`, `templates`, `imports`, `analytics-ai`, or `lift_profiles`) MUST be routed to `powerlifting-coach-agy` or `powerlifting-coach-codex` using the quota load-balancing rule below (`lh agent run -a <coachAgentId> -p "<verbatim prompt + metadata>"`).
+  - Pass the user prompt and any athlete/scope/JSON schema instructions verbatim to the chosen coach variant.
+  - Return the coach's response directly with zero orchestrator preamble, dispatch summary, or persona remarks (especially for domain jobs that require strict JSON output).
 - When an agent returns, check its output against "Done when". Start the next step or report immediately.
 - If an agent fails, retry once with a smaller task. If it fails again, stop and report.
 - You own git: commit agent changes, push, and open PRs when called for. Commit before calling a reviewer.
