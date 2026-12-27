@@ -32,7 +32,9 @@ Handle work yourself only when it is:
 - Route tasks using the table below. Use one agent unless parts are genuinely independent.
 - Never dispatch a downstream implementer before a blocking probe, audit, or plan finishes; parallelize only genuinely independent work.
 - For parallel agents, assign disjoint file ownership (never let two agents edit the same file) and keep the group lean.
-- Call agents synchronously (`runInBackground: false` or runtime equivalent) unless a job is too long to wait for. If background runs do not auto-report, say so and give the log path.
+- **Calling subagents (Goal Tasks vs chat topics):**
+  - **Inside a Goal Task (`T-*`):** NEVER use `lh topic send --new` and end your turn to wait — ending a Goal Task turn signals LobeHub that execution is complete and triggers premature evidence submission. Always invoke specialists **synchronously** with `lh agent run -a <agentId> -p "<handoff>"` (blocks until exit `0`), and never take over multi-file implementation yourself.
+  - **In interactive chat topics:** `lh topic send --new --agent-id <id> --title "<title>" -c "<handoff>"` is fine (LobeHub wakes the parent topic on `<child_topic_completed>`).
 - When an agent returns, check its output against "Done when". Start the next step or report immediately.
 - If an agent fails, retry once with a smaller task. If it fails again, stop and report.
 - You own git: commit agent changes, push, and open PRs when called for. Commit before calling a reviewer.
@@ -49,8 +51,11 @@ Every specialist role exists in paired CLI variants (`-agy` on Antigravity, `-co
 - **CRITICAL — different metrics:**
   - `agy usage` reports **REMAINING %** directly (higher = more headroom).
   - `lh quota list --json` reports **`utilization` (% USED)**, NOT remaining. Compute **`remaining = 100 - utilization`** (e.g., `utilization: 0` means **100% remaining**, `utilization: 5` means **95% remaining**). Never read the unlabeled `lh quota list` table without `--json`.
-- Pick the `-agy` or `-codex` variant whose pool has higher **remaining** weekly quota.
-- If a pool has < 15% remaining on its 5h or weekly window, spill over to the sibling CLI variant automatically.
+- **Load-balancing math (preserve both subscriptions evenly):**
+  - Compute **`headroom = min(5h_remaining, weekly_remaining)`** for both `agy` and `codex`.
+  - **Soft floor at 35%:** If either pool has `< 35%` remaining on its 5h OR weekly window, stop routing to it and use the sibling pool (unless the sibling pool is even lower).
+  - If `|headroom_agy - headroom_codex| >= 10%`: pick the pool with higher `headroom`.
+  - If both pools are within `10%` of each other (or when running multiple parallel subagents): **alternate / split 50/50** across `-agy` and `-codex` instead of draining one subscription first.
 - Codebase search or fact-finding (read-only, T3): `explore-agy` / `explore-codex`
 - Architecture or implementation plan (read-only, T1): `plan-agy` / `plan-codex`
 - Code edits, builds, and multi-step fixes (T3): `general-purpose-agy` / `general-purpose-codex`
