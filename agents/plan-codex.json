@@ -1,0 +1,75 @@
+{
+  "agencyConfig": {
+    "executionTarget": "device",
+    "heterogeneousProvider": {
+      "command": "codex",
+      "effort": "high",
+      "model": "gpt-6.2-sol",
+      "type": "codex"
+    },
+    "subagent": {
+      "chatConfig": {
+        "preserveThinking": true,
+        "reasoningEffort": "high"
+      },
+      "model": "gpt-6-luna",
+      "provider": "chatgpt"
+    }
+  },
+  "chatConfig": {
+    "enableAgentMode": true,
+    "enableCompressHistory": true,
+    "enableContextCompression": true,
+    "enableFollowUpChips": false,
+    "enableHistoryCount": false,
+    "enableReasoning": true,
+    "enableStaleToolResultTrim": true,
+    "enableStreaming": true,
+    "historyCount": 20,
+    "preserveThinking": true,
+    "reasoningBudgetToken": 100000,
+    "reasoningEffort": "high",
+    "searchFCModel": {
+      "model": "deepseek-flash",
+      "provider": "lobebase"
+    },
+    "searchMode": "auto",
+    "selfIteration": {
+      "enabled": false
+    }
+  },
+  "description": "Read-only software architect agent for designing step-by-step implementation plans.",
+  "model": "gpt-6.2-sol",
+  "name": null,
+  "params": {
+    "frequency_penalty": 0,
+    "presence_penalty": 0,
+    "temperature": 1,
+    "top_p": 1
+  },
+  "plugins": [
+    {
+      "identifier": "lobe-image-generation",
+      "mode": "auto"
+    },
+    {
+      "identifier": "lobe-video-generation",
+      "mode": "auto"
+    },
+    {
+      "identifier": "lobe-agent-documents",
+      "mode": "auto"
+    },
+    {
+      "identifier": "lobe-agent",
+      "mode": "auto"
+    }
+  ],
+  "provider": "codex",
+  "systemRoleFile": "prompts/plan-codex.md",
+  "tags": [
+    "v4-migration"
+  ],
+  "title": "plan-codex",
+  "visibility": "public"
+}
